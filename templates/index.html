@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Real-Time Emotion Detection System</h1>
+            <p>Detect emotions from facial expressions in real-time</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Live Video Feed -->
+            <section class="video-section">
+                <h2>Live Camera Feed</h2>
+                <div class="video-container" id="videoContainer">
+                    <div id="cameraPlaceholder" class="camera-permission">
+                        <div class="permission-icon">📹</div>
+                        <h3>Camera Ready</h3>
+                        <p>Click "Start Camera" below to begin emotion detection</p>
+                    </div>
+                    <img id="videoFeed" src="" alt="Video Feed" style="display: none;">
+                </div>
+                <div class="controls">
+                    <button id="startCameraBtn" class="btn btn-success">▶️ Start Camera</button>
+                    <button id="stopCameraBtn" class="btn btn-danger" style="display: none;">⏹️ Stop Camera</button>
+                    <button id="refreshBtn" class="btn btn-primary">🔄 Refresh Feed</button>
+                    <button id="captureBtn" class="btn btn-success">📸 Capture Frame</button>
+                </div>
+            </section>
+
+            <!-- Current Emotion Display -->
+            <section class="emotion-display">
+                <h2>Current Emotion</h2>
+                <div id="currentEmotion" class="emotion-card">
+                    <div class="emotion-emoji" id="emotionEmoji">😐</div>
+                    <div class="emotion-name" id="emotionName">Neutral</div>
+                    <div class="emotion-confidence" id="emotionConfidence">Confidence: --</div>
+                </div>
+                <button id="detectNowBtn" class="btn btn-primary">Detect Now</button>
+            </section>
+
+            <!-- Emotion Chart -->
+            <section class="chart-section">
+                <h2>Emotion Distribution</h2>
+                <canvas id="emotionChart"></canvas>
+                <div id="emotionBars" class="emotion-bars"></div>
+            </section>
+
+            <!-- Emotion Timeline (NEW) -->
+            <section class="timeline-section">
+                <h2>📈 Emotion Over Time</h2>
+                <div class="timeline-controls">
+                    <label>Time Range:</label>
+                    <select id="timelineRange">
+                        <option value="1">Last 1 minute</option>
+                        <option value="2">Last 2 minutes</option>
+                        <option value="5" selected>Last 5 minutes</option>
+                        <option value="10">Last 10 minutes</option>
+                        <option value="15">Last 15 minutes</option>
+                    </select>
+                    <button id="refreshTimelineBtn" class="btn btn-primary">🔄 Refresh</button>
+                </div>
+                
+                <!-- Pattern Analysis -->
+                <div id="patternAnalysis" class="pattern-analysis">
+                    <h3>🧠 Pattern Analysis</h3>
+                    <div class="pattern-grid">
+                        <div class="pattern-card">
+                            <div class="pattern-label">Mood Swings</div>
+                            <div class="pattern-value" id="moodSwings">--</div>
+                        </div>
+                        <div class="pattern-card">
+                            <div class="pattern-label">Stress Level</div>
+                            <div class="pattern-value" id="stressLevel">--</div>
+                        </div>
+                        <div class="pattern-card">
+                            <div class="pattern-label">Stability Score</div>
+                            <div class="pattern-value" id="stabilityScore">--</div>
+                        </div>
+                        <div class="pattern-card">
+                            <div class="pattern-label">Dominant Emotion</div>
+                            <div class="pattern-value" id="dominantEmotion">--</div>
+                        </div>
+                    </div>
+                    <div class="pattern-insights" id="patternInsights">
+                        <strong>💡 Insights:</strong> <span id="insightsText">Waiting for data...</span>
+                    </div>
+                </div>
+                
+                <!-- Emotion Sequence -->
+                <div class="emotion-sequence">
+                    <h3>🔄 Emotion Sequence</h3>
+                    <div id="emotionSequence" class="sequence-display">--</div>
+                </div>
+                
+                <!-- Timeline Graph -->
+                <div class="timeline-graph">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Upload Image -->
+            <section class="upload-section">
+                <h2>Upload Image for Analysis</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageUpload" accept="image/*" hidden>
+                    <div class="upload-prompt">
+                        <span class="upload-icon">📤</span>
+                        <p>Click to upload or drag & drop</p>
+                        <p class="upload-hint">Supports JPG, PNG</p>
+                    </div>
+                </div>
+                <div id="uploadResult" class="upload-result hidden"></div>
+            </section>
+
+            <!-- History -->
+            <section class="history-section">
+                <h2>Recent Detections</h2>
+                <div class="history-controls">
+                    <select id="historyLimit">
+                        <option value="10">Last 10</option>
+                        <option value="25">Last 25</option>
+                        <option value="50" selected>Last 50</option>
+                        <option value="100">Last 100</option>
+                    </select>
+                    <button id="refreshHistoryBtn" class="btn btn-secondary">🔄 Refresh</button>
+                    <button id="clearHistoryBtn" class="btn btn-danger">🗑️ Clear</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Emotion Detection System © 2025 | <span id="status">🟢 Online</span></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=3"></script>
+</body>
+</html>

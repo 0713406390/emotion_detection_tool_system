@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  emotion-detection:
+    build: .
+    container_name: emotion_detection_system
+    ports:
+      - "5000:5000"
+    devices:
+      - /dev/video0:/dev/video0  # Access to webcam
+    environment:
+      - CAMERA_INDEX=0
+      - API_HOST=0.0.0.0
+      - API_PORT=5000
+      - DETECTION_METHOD=fer
+    volumes:
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./emotion_logs.csv:/app/emotion_logs.csv
+    restart: unless-stopped
+    networks:
+      - emotion-net
+
+networks:
+  emotion-net:
+    driver: bridge
